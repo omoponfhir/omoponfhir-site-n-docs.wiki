@@ -7,11 +7,11 @@ OMOP-on-FHIR is a Java implementation of a FHIR Server (using HAPI FHIR) built o
 You may use the navigation side bar to browse this Wiki or follow the sections below.
 
 1. Introduction/Home
-  * This page.
+   * This page. Provides an overview of OMOP-on-FHIR and relevant external links.
 2. [[Setup and Configuration]]
-  * Provides basic setup information as well as an overview of environment variables.
+   * Provides basic setup information as well as an overview of environment variables.
 3. [[Deployment with Docker]]
-  * Provides a guide to a quick deployment including an OMOP CDM database using Docker.
+   * Provides a guide to a quick deployment including an OMOP CDM database using Docker.
 
 ## Links
 
