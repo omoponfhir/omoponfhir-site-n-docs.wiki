@@ -45,4 +45,19 @@ From within the OMOP-on-FHIR local clone you would perform a git clone on each o
 ```
 
 
-# Configurable Environment Variables
+# Configuring Environment Variables
+
+Please note that setting environment variables will vary depending on your deployment method. For Docker, please see the [[Deployment with Docker]] walkthrough for an example.
+
+* JDBC_PASSWORD="dbpassword"
+* JDBC_USERNAME="dbusername"
+* JDBC_URL="jdbc:..."
+SMART_INTROSPECTURL="http://[your_omoponfhir_host]/smart/introspect"
+SMART_AUTHSERVERURL="http://[your_omoponfhir_host]/smart/authorize"
+SMART_TOKENSERVERURL="http://[your_omoponfhir_host]/smart/token"
+AUTH_BEARER="static bearer token that you want to use. this has full access scope . of smart on fhir"
+AUTH_BASIC="your_username:your_secret"
+FHIR_READONLY="True or False"
+SERVERBASE_URL="base URL if you are behind proxy. If this is not set then local hostname will be used"
+(optional) LOCAL_CODEMAPPING_FILE_PATH="if you want to load local code mapping to OMOP concept table. Put path to file here"
+MEDICATION_TYPE="Applied to MedicationRequest only. Set to 'local' if you want medication to be in contained. set to 'link' if you want to use Reference link to Medicaiton resource. Set this to empty string or do not include in env variable to use CodeableConcept"
