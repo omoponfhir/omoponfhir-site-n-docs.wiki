@@ -2,6 +2,10 @@
 
 OMOP-on-FHIR is a Java implementation of a FHIR Server (using HAPI FHIR) built on top of an OMOP CDM Database, providing a mapping layer in-between. For more information please visit the [Official OMOP-on-FHIR website (http://omoponfhir.org/)](http://omoponfhir.org/).
 
+## Navigation
+
+You may use the navigation side bar to browse this Wiki.
+
 ## Links
 
 [OMOP-on-FHIR Main Repository](https://github.com/omoponfhir/omoponfhir-main)
