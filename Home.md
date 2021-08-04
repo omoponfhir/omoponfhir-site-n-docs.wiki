@@ -1,1 +1,1 @@
-Welcome to the omoponfhir-site-n-docs wiki!
+OMOPonFHIR is a Java implementation of a FHIR Server (using HAPI FHIR) built on top of an OMOP CDM Database, providing a mapping layer in-between.
