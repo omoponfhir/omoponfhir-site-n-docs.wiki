@@ -44,7 +44,6 @@ From within the OMOP-on-FHIR local clone you would perform a git clone on each o
 	</modules>
 ```
 
-
 # Configuring Environment Variables
 
 Please note that setting environment variables will vary depending on your deployment method. For Docker, please see the [[Deployment with Docker]] walkthrough for an example. Most deployments will want to set every variable except for any unused authorization related variables and the optional concept mapping path.
@@ -71,3 +70,4 @@ Please note that setting environment variables will vary depending on your deplo
   * This variable controls how to handle a MedicationRequest resource's related medication. Setting this to 'local' provides the medication as a contained resource. 'link' provides a reference to a Medication resource. Set this to an empty string or do not include in env variable to provide the medication as a CodeableConcept".
 * _(optional)_ LOCAL_CODEMAPPING_FILE_PATH="[path]"
   * If you wish to load local code mapping to OMOP concept table, set the path to the file here.
+
