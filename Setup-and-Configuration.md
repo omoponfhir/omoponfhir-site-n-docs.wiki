@@ -47,17 +47,26 @@ From within the OMOP-on-FHIR local clone you would perform a git clone on each o
 
 # Configuring Environment Variables
 
-Please note that setting environment variables will vary depending on your deployment method. For Docker, please see the [[Deployment with Docker]] walkthrough for an example.
+Please note that setting environment variables will vary depending on your deployment method. For Docker, please see the [[Deployment with Docker]] walkthrough for an example. Most deployments will want to set every variable except for any unused authorization related variables and the optional concept mapping path.
 
-* JDBC_PASSWORD="dbpassword"
-* JDBC_USERNAME="dbusername"
+* SERVERBASE_URL="[your_server's_base_url]"
+  * The server base URL. This must be set if your server is behind a proxy to allow for full functionality (for example, canonical resource URLs and some SMART-on-FHIR related urls). If it is not set, local host is used as a default.
+* JDBC_PASSWORD="[your_password]"
+  * Sets the password for the JDBC connection to the OMOP CDM Database.
+* JDBC_USERNAME="[your_username]"
+  * Sets the username for the JDBC connection to the OMOP CDM Database.
 * JDBC_URL="jdbc:..."
+  * Sets the URL for the JDBC connection to the OMOP CDM Database.
 * SMART_INTROSPECTURL="http://[your_omoponfhir_host]/smart/introspect"
 * SMART_AUTHSERVERURL="http://[your_omoponfhir_host]/smart/authorize"
 * SMART_TOKENSERVERURL="http://[your_omoponfhir_host]/smart/token"
-* AUTH_BEARER="static bearer token that you want to use. this has full access scope . of smart on fhir"
-* AUTH_BASIC="your_username:your_secret"
-* FHIR_READONLY="True or False"
-* SERVERBASE_URL="base URL if you are behind proxy. If this is not set then local hostname will be used"
-* (optional) LOCAL_CODEMAPPING_FILE_PATH="if you want to load local code mapping to OMOP concept table. Put path to file here"
-* MEDICATION_TYPE="Applied to MedicationRequest only. Set to 'local' if you want medication to be in contained. set to 'link' if you want to use Reference link to Medication resource. Set this to empty string or do not include in env variable to use CodeableConcept"
+  * These three variables set the URLs for SMART-on-FHIR functionality.
+* AUTH_BEARER="[your_token]"
+  * A static bearer token that you may set which has full access scope for SMART-on-FHIR.
+* AUTH_BASIC="[your_username]:[your_secret]"
+  * A basic authorization username and password combination to access the FHIR Server. This will be requested for queries made directly to the FHIR server.
+* FHIR_READONLY="[True or False]"
+  * A boolean value in the form of "True" or "False" which specifies the read only property for the FHIR Server. If set to False, the server will not allow writing posted FHIR resources to the OMOP database.
+* MEDICATION_TYPE="[local or link]"Applied to MedicationRequest only. Set to 'local' if you want medication to be in contained. set to 'link' if you want to use Reference link to Medication resource. Set this to empty string or do not include in env variable to use CodeableConcept"
+* _(optional)_ LOCAL_CODEMAPPING_FILE_PATH="[path]"
+  * If you wish to load local code mapping to OMOP concept table, set the path to the file here.
