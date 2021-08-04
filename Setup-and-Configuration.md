@@ -1,6 +1,6 @@
 # Requirements
 
-* An OMOP CDM Database in a supported version (5.2, 5.3.1, 6.0).
+* An OMOP CDM Database in a supported version.
 * A mean to deploy Java WARs, either directly such as with Tomcat or through a Docker image.
 
 Please note that the [Deployment with Docker] page provides a step-by-step walkthrough which includes setting up an OMOP CDM database
@@ -28,7 +28,21 @@ The component modules are set within the central **pom.xml** file from the OMOP-
 ```
 Here you can see how the versions line up between the FHIR R4 Server and the OMOPv6 JPA Base modules through the OMOPv6 to R4 mapping module. Each potential module can be found within the [OMOP-on-FHIR GitHub organization (https://github.com/omoponfhir)](https://github.com/omoponfhir). If you switch out modules to other versions, you must then pull the appropriate repository into the OMOP-on-FHIR Main local folder you originally cloned to such that the other repositories are provided as sub-folders in the same way the default modules are locally.
 
-To provide an example, if you wished to setup an OMOP-on-FHIR server using FHIR dstu 2 and OMOP CDM 5.3.1, you would locate the following three repositories:
-[[https://github.com/omoponfhir/omoponfhir-dstu2-server]]
 
-* configuration options (see readme)
+To provide an example, if you wished to setup an OMOP-on-FHIR server using FHIR DSTU 2 and OMOP CDM 5.3, you would locate the following three repositories:
+* [[https://github.com/omoponfhir/omoponfhir-dstu2-server]]
+* [[https://github.com/omoponfhir/omoponfhir-omopv5-dstu2-mapping]]
+* [[https://github.com/omoponfhir/omoponfhir-omopv5-jpabase]]
+
+From within the OMOP-on-FHIR local clone you would perform a git clone on each of these repositories, and edit the **pom.xml** file as follows:
+
+```
+	<modules>
+		<module>omoponfhir-omopv5-jpabase</module>
+		<module>omoponfhir-omopv5-dstu2-mapping</module>
+		<module>omoponfhir-dstu2-server</module>
+	</modules>
+```
+
+
+# Configurable Environment Variables
