@@ -67,6 +67,7 @@ Please note that setting environment variables will vary depending on your deplo
   * A basic authorization username and password combination to access the FHIR Server. This will be requested for queries made directly to the FHIR server.
 * FHIR_READONLY="[True or False]"
   * A boolean value in the form of "True" or "False" which specifies the read only property for the FHIR Server. If set to False, the server will not allow writing posted FHIR resources to the OMOP database.
-* MEDICATION_TYPE="[local or link]"Applied to MedicationRequest only. Set to 'local' if you want medication to be in contained. set to 'link' if you want to use Reference link to Medication resource. Set this to empty string or do not include in env variable to use CodeableConcept"
+* _(optional)_ MEDICATION_TYPE="[local or link]"
+  * This variable controls how to handle a MedicationRequest resource's related medication. Setting this to 'local' provides the medication as a contained resource. 'link' provides a reference to a Medication resource. Set this to an empty string or do not include in env variable to provide the medication as a CodeableConcept".
 * _(optional)_ LOCAL_CODEMAPPING_FILE_PATH="[path]"
   * If you wish to load local code mapping to OMOP concept table, set the path to the file here.
