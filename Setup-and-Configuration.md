@@ -1,5 +1,34 @@
-placeholder
+# Requirements
 
-* configuring different versions
+* An OMOP CDM Database in a supported version (5.2, 5.3.1, 6.0).
+* A mean to deploy Java WARs, either directly such as with Tomcat or through a Docker image.
+
+Please note that the [Deployment with Docker] page provides a step-by-step walkthrough which includes setting up an OMOP CDM database
+
+# Getting Started
+
+To begin setup of OMOP-on-FHIR, you should pull the main OMOP-on-FHIR repository with the following command:
+
+`git clone --recurse-submodules https://github.com/omoponfhir/omoponfhir-main.git`
+
+This will pull the primary OMOP-on-FHIR repository and the sub-modules for the default FHIR and OMOP CDM versions (FHIR r4 and OMOP CDM v6.0). This also provides the central pom.xml which allows for the building of the complete OMOP-on-FHIR WAR along with files supporting Docker deployments.
+
+# Setting FHIR and OMOP Versions
+
+OMOP-on-FHIR is a component based architecture consisting of three parts: the FHIR server module, the mapping module, and the database interaction module. Each version of FHIR (as the FHIR server module) and each version of OMOP (as the database interaction module) is maintained as a separate component within its own GitHub repository, with mapping modules between each possible version of both. As such, the mapping module specified must align with the FHIR and OMOP versions specified on both ends.
+
+The component modules are set within the central **pom.xml** file from the OMOP-on-FHIR Main repository. Lines 36-40, enclosed in the <modules> tag, is the section that must be modified to set the versions. The default settings are as follows:
+
+```
+	<modules>
+		<module>omoponfhir-omopv6-jpabase</module>
+		<module>omoponfhir-omopv6-r4-mapping</module>
+		<module>omoponfhir-r4-server</module>
+	</modules>
+```
+Here you can see how the versions line up between the FHIR R4 Server and the OMOPv6 JPA Base modules through the OMOPv6 to R4 mapping module. Each potential module can be found within the [OMOP-on-FHIR GitHub organization (https://github.com/omoponfhir)](https://github.com/omoponfhir). If you switch out modules to other versions, you must then pull the appropriate repository into the OMOP-on-FHIR Main local folder you originally cloned to such that the other repositories are provided as sub-folders in the same way the default modules are locally.
+
+To provide an example, if you wished to setup an OMOP-on-FHIR server using FHIR dstu 2 and OMOP CDM 5.3.1, you would locate the following three repositories:
+[[https://github.com/omoponfhir/omoponfhir-dstu2-server]]
 
 * configuration options (see readme)
