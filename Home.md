@@ -9,3 +9,6 @@ OMOP-on-FHIR is a Java implementation of a FHIR Server (using HAPI FHIR) built o
 
 [HAPI FHIR](https://hapifhir.io/hapi-fhir/docs/)
 - HAPI FHIR provides the Java FHIR libraries utilized by OMOP-on-FHIR, including some aspects of the FHIR Server implementation and FHIR Resource models.
+
+[OHDSI OMOP CDM Repository](https://github.com/OHDSI/CommonDataModel)
+- OHDSI's OMOP CDM Repository, which includes links to documentation.
