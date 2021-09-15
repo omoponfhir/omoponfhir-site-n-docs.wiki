@@ -1,9 +1,9 @@
 # Requirements
 
 * An OMOP CDM Database in a supported version.
-* A mean to deploy Java WARs, either directly such as with Tomcat or through a Docker image.
+* A means to deploy Java WARs, either directly (Tomcat) or through a Docker image.
 
-Please note that the [Deployment with Docker] page provides a step-by-step walkthrough which includes setting up an OMOP CDM database
+Please note that the [Deployment with Docker] page provides a step-by-step walkthrough which includes setting up an OMOP CDM database.
 
 # Getting Started
 
@@ -67,7 +67,6 @@ Please note that setting environment variables will vary depending on your deplo
 * FHIR_READONLY="[True or False]"
   * A boolean value in the form of "True" or "False" which specifies the read only property for the FHIR Server. If set to False, the server will not allow writing posted FHIR resources to the OMOP database.
 * _(optional)_ MEDICATION_TYPE="[local or link]"
-  * This variable controls how to handle a MedicationRequest resource's related medication. Setting this to 'local' provides the medication as a contained resource. 'link' provides a reference to a Medication resource. Set this to an empty string or do not include in env variable to provide the medication as a CodeableConcept".
+  * This variable controls how to handle a MedicationRequest resource's related medication. Setting this to 'local' provides the medication as a contained resource. 'link' provides a reference to a Medication resource. Set this to an empty string or do not include the environment variable to provide the medication as a CodeableConcept.
 * _(optional)_ LOCAL_CODEMAPPING_FILE_PATH="[path]"
-  * If you wish to load local code mapping to OMOP concept table, set the path to the file here.
-
+  * If you wish to load local code mapping to the OMOP concept table, set the path to the file here.
